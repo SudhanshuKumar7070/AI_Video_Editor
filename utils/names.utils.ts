@@ -1,0 +1,10 @@
+export const supabase_connection_string = process.env.SUPABASE_CONNECTION_STRING as string;
+export const supabase_service_key = process.env.SUPABASE_SERVICE_KEY as string;
+export const supabase_anon_key = process.env.SUPABASE_ANON_KEY as string;
+export const supabase_secret_key = process.env.SUPABASE_SECRET_KEY as string;
+export const supabase_access_key = process.env.SUPABASE_ACCESS_KEY as string;
+export const db_connection_string= process.env.DB_CONNECTION_STRING as string;
+export const db_user= process.env.DB_USER as string;
+export const db_password= process.env.DB_PASSWORD as string;
+export const supabase_bucket_name:string ="videoFiles"
+export const uploadQueue:string="videoUploadQueue"
