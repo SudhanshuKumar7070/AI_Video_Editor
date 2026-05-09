@@ -47,7 +47,7 @@ function runFFmpeg(args: string[]): Promise<void> {
 export const videoTranscoder = new Worker(
    uploadQueue,
   async (job) => {
-    const { localVideoPath, lessonId, title } = job.data;
+    const { localVideoPath, lessonId, title,description } = job.data;
     const hlsLocalDir = path.resolve(`public/temp/output/${lessonId}`);
     const remoteFolder = `videos/${lessonId}`;
 
@@ -142,6 +142,7 @@ export const videoTranscoder = new Worker(
 
       const newVideo = await Videos.create({
         title,
+        description,
         originalFileName: localVideoPath,
         hlsPath: videoUrl,
       });
@@ -149,6 +150,7 @@ export const videoTranscoder = new Worker(
       if(!newVideo){
         throw new Error("Failed to create video record in database")
       }
+      console.log("new video details::",newVideo)
       console.log("Video uploaded with HLS URL:", videoUrl);
 
       fs.unlinkSync(localVideoPath);

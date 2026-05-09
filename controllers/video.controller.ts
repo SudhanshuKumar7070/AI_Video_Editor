@@ -22,6 +22,7 @@ export const videoUpload = async (req: Request, res: Response) => {
       localVideoPath,
       lessonId,
       title,
+      description
     });
 
     return res.status(202).json({
